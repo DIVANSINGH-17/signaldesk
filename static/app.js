@@ -198,7 +198,7 @@ async function load(defaults = false) {
 el("filters").onsubmit = event => { event.preventDefault(); load(); };
 for (const id of ["service", "from", "to"]) el(id).onchange = () => load();
 el("q").oninput = () => { clearTimeout(timer); timer = setTimeout(() => load(), 160); };
-el("reset").onclick = () => { el("filters").reset(); load(true); };
+el("reset-filters").onclick = () => { el("filters").reset(); load(true); };
 el("prev").onclick = () => { if (page > 0) { page--; renderTable(); } };
 el("next").onclick = () => { if ((page + 1) * pageSize < data.rows.length) { page++; renderTable(); } };
 load(true);
