@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f6"><title>Service overview · Signaldesk</title>
+  <link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="shell nav"><div class="brand"><img alt="" src="/mark.svg" width="34" height="34">Signaldesk</div><span class="workspace">Operations</span><span id="snapshot"></span></div></header>
+  <main class="shell">
+    <header class="page-title"><h1>Service overview</h1><p>Traffic, reliability and spend across your services.</p></header>
+    <form id="filters" aria-label="Dashboard filters">
+      <label>Service<select name="service" id="service"><option value="">All services</option></select></label>
+      <label>From<input type="date" name="from" id="from" required></label>
+      <label>To<input type="date" name="to" id="to" required></label>
+      <label class="search">Search<span class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" id="q" placeholder="Service or region"></span></label>
+      <button id="reset" type="button">Reset</button>
+    </form>
+    <div role="status" id="status">Loading snapshot…</div>
+    <div id="results" hidden>
+      <section class="metrics" aria-label="Selected period totals" id="metrics"></section>
+      <section id="finding" aria-label="Reliability insight"></section>
+      <details id="quality" hidden><summary id="quality-title"></summary><ul id="notes"></ul></details>
+      <section class="records" aria-labelledby="records-heading">
+        <div class="records-head"><div><h2 id="records-heading">Daily records</h2><p id="table-caption"></p></div><span class="period" id="period"></span></div>
+        <div class="scroll" role="region" aria-label="Daily records table" tabindex="0">
+          <table><thead><tr><th>Date</th><th>Service</th><th>Region</th><th>Requests</th><th>Errors</th><th>Error rate</th><th>P95 latency</th><th>Spend</th></tr></thead><tbody id="rows"></tbody></table>
+        </div>
+        <p id="empty" hidden>No observations match these filters.</p>
+        <footer><span id="page-info"></span><div><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div></footer>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
