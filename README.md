@@ -1,8 +1,10 @@
 # Signaldesk
 
-A local morning dashboard for an operations lead reviewing the eight services in the supplied October 2026 usage snapshot. It opens on the latest seven days in the file. The summary, weekly reliability finding and daily records respond to the same service, date and search filters.
+A morning dashboard for an operations lead reviewing the eight services in the supplied October 2026 usage snapshot. It opens on the latest seven days in the file. The summary, weekly reliability finding and daily records respond to the same service, date and search filters.
 
-## Run
+[Open the live dashboard](https://signaldesk-service-overview.pleasantbread32.chatgpt.site) · [View the live API](https://signaldesk-service-overview.pleasantbread32.chatgpt.site/api/usage)
+
+## Run locally
 
 From this directory, with Python 3.9 or later installed:
 
@@ -46,3 +48,7 @@ For the trend, compare the seven calendar days ending on the selected end date w
 The source file stays intact. Across the month there are 241 input rows and 238 usable daily observations. Coverage assumes every service/region pair in this snapshot reports daily across its date bounds. Open the data quality notes for the selected period to see the affected dates.
 
 **One change with more time:** add a billing entry type so an adjustment or credit can be included in net spend with a documented sign convention.
+
+## Hosted build
+
+Run `python3 hosting/build.py` to generate `dist/server/index.js` for the hosted Worker. The build embeds the frontend, cleaned observations and weekly findings from the Python implementation. The Worker serves the dashboard and its filtered API. To update the live snapshot, rebuild and deploy the new version to Sites.
