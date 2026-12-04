@@ -1,0 +1,77 @@
+Service usage dashboard
+
+Build a morning view that answers three questions for the operations lead. How
+much traffic did we serve? How often did it fail? Which service should I open
+first? Default to the latest seven days in the file, October 24–30, 2026.
+Show the dates so the snapshot's age is clear.
+
+Core deliverable
+
+1. Serve the page and a small read-only API from one Python process. Use the
+   standard library with plain HTML, CSS and JavaScript. The planned start
+   command is python3 app.py. Read service-usage.json once at startup and use
+   the same cleaned records for the table, totals and trend calculations.
+2. Have GET /api/usage return the available services, date bounds, filtered
+   daily rows, totals and relevant data-quality notes. Support an exact service
+   filter. The page starts on All services and offers the eight canonical names.
+3. Show three numbers for the selection: total requests, error rate and known
+   spend in USD. Calculate error rate as 100 × total errors / total requests.
+   Show the error count beside the rate and a dash when the denominator is zero.
+   Sum spend in integer cents and label partial coverage when costs are missing.
+4. Put the service needing attention directly below the totals. Let the lead
+   select it to inspect daily requests, errors, error rate, p95 latency in ms
+   and spend. Keep p95 at the daily service/region level. Show a clear empty
+   state for a valid selection with no observations.
+
+Data handling
+
+The file has 241 rows across October 1–30. Preserve the source file and apply
+these rules when loading it.
+
+- Trim and lowercase service names. Group by date, canonical service and region.
+  On October 12 the two payments-api rows are identical. Count them once.
+- On October 19, Payments-API and payments-api have different measurements for
+  the same key after normalization. Exclude both from calculations and flag
+  the conflict. Web-gateway also has no record that day. Leave that gap visible
+  until the source owner can confirm the assignment. These rules yield 238
+  usable records out of 240 expected service-days.
+- Keep the media-resize row on October 5 and the auth-api row on October 15.
+  Both have a null p95. Display a dash for latency and retain the other metrics.
+- Search reports −$130.28 on October 9. Its meaning is undocumented. Omit that
+  amount from known spend, flag the entry, and keep its traffic and errors.
+
+Feasible stretches
+
+- Date range and search. Add inclusive from/to dates and a case-insensitive
+  substring search over service and region. Combine these with the service
+  filter before calculating totals. Provide a reset to the opening view.
+  Reject malformed or reversed date ranges with a clear message.
+- Automatic finding. For each matching service, compare the final seven days
+  of the selection with the preceding seven calendar days, using history from
+  the file for the baseline. Require seven observed days and positive total
+  traffic in each window. If the selection spans fewer than seven days, show
+  that more history is needed. Highlight the largest error-rate increase of
+  at least 0.5 percentage points and show both periods and rates. On the
+  opening view, search rises from 0.84% (Oct 17–23) to 2.70% (Oct 24–30),
+  an increase of 1.85 percentage points calculated before rounding.
+- Two automated tests using python3 -m unittest. First, check normalization,
+  duplicate and conflict handling, and field-level exclusions against a small
+  fixture. Second, check the default API result against the file: 10,454,127
+  requests, 62,655 errors (0.60%), $3,974.71 known spend and search flagged.
+
+One-hour build order
+
+0–15 min    Implement the loader and its fixture test.
+15–35 min   Wire up the API, totals, table and service selector. Run the app.
+35–50 min   Add date range, search, trend comparison and the API result test.
+50–60 min   Run both tests and start the app from a clean checkout. Check that
+            selecting one service updates the totals and table, that October 19
+            shows partial coverage, and that reset restores the opening view.
+
+Submission
+
+Include start and test commands, the data decisions above, and one future
+improvement in the README. Before publishing the public Git repository, review
+the files for secrets and employer code. The first change after this version
+would be to distinguish credits from charges in the source so the dashboard
+can report net spend with confidence.
